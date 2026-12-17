@@ -20,8 +20,6 @@
   --tagline-out-delay: 3.4s;
   --tagline-out-duration: 0.6s;
   --move-delay: 4s;
-  /* Figma "Slow" spring (mass 1, stiffness 80, damping 20), sampled.
-     It settles in ~1.34s; changing the duration changes the feel. */
   --move-duration: 1.34s;
   --move-ease: linear(
     0,
@@ -87,6 +85,12 @@
   pointer-events: none;
 }
 
+@media (max-width: 450px) {
+  .video::after {
+    background: linear-gradient(to top, rgb(0 0 0 / 40%), transparent);
+  }
+}
+
 /*
   The logo and links carry var(--gutter) of padding, so their click areas
   reach the edges of the screen. Their boxes sit at 0 instead of at
@@ -119,15 +123,19 @@
 .contact {
   position: absolute;
   z-index: 1;
-  top: 0;
-  right: 0;
-  /* same height as the small logo plus its padding, so the links line up
-     with its middle */
-  height: calc(var(--logo-small) * var(--logo-ratio) + 2 * var(--gutter));
+  inset: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  justify-content: flex-end;
   opacity: 0;
   animation: fade-in var(--contact-in-duration) ease var(--contact-in-delay) forwards;
+}
+
+@media (max-width: 450px) {
+  .contact {
+    justify-content: space-between;
+    align-items: flex-end;
+  }
 }
 
 .contact a {
@@ -138,8 +146,6 @@
 .tagline {
   position: absolute;
   z-index: 1;
-  /* fills the space between the top of the viewport and the top of the
-     full-width logo, and centers the text in it */
   top: 0;
   left: 0;
   right: 0;
@@ -153,6 +159,13 @@
   animation:
     fade-in var(--tagline-in-duration) ease var(--tagline-in-delay) forwards,
     fade-out var(--tagline-out-duration) ease var(--tagline-out-delay) forwards;
+}
+
+@media (max-width: 450px) {
+  .tagline {
+    max-width: 300px;
+    margin-inline: auto;
+  }
 }
 
 @keyframes fade-in {
