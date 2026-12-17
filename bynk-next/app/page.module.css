@@ -91,11 +91,6 @@
   }
 }
 
-/*
-  The logo and links carry var(--gutter) of padding, so their click areas
-  reach the edges of the screen. Their boxes sit at 0 instead of at
-  var(--gutter), so everything still looks the same distance from the edges.
-*/
 .logo {
   position: absolute;
   z-index: 1;
@@ -165,6 +160,7 @@
   .tagline {
     max-width: 300px;
     margin-inline: auto;
+    font-size: 14px;
   }
 }
 
