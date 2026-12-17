@@ -1,0 +1,198 @@
+/*
+  Intro sequence (all CSS, no JS):
+  1. Logo fades in at full width along the bottom
+  2. Tagline fades in above it
+  3. Tagline fades out
+  4. Logo shrinks to 72px and moves to the top while the video slides up
+  5. Email and Instagram fade in at the top right
+*/
+.hero {
+  /* Layout */
+  --gutter: 18px;
+  --logo-ratio: calc(356 / 1476); /* logo height ÷ width */
+  --logo-small: 72px;
+
+  /* Timeline */
+  --logo-in-delay: 0.2s;
+  --logo-in-duration: 1s;
+  --tagline-in-delay: 1.2s;
+  --tagline-in-duration: 0.8s;
+  --tagline-out-delay: 3.4s;
+  --tagline-out-duration: 0.6s;
+  --move-delay: 4s;
+  /* Figma "Slow" spring (mass 1, stiffness 80, damping 20), sampled.
+     It settles in ~1.34s; changing the duration changes the feel. */
+  --move-duration: 1.34s;
+  --move-ease: linear(
+    0,
+    0.087,
+    0.249,
+    0.413,
+    0.552,
+    0.664,
+    0.75,
+    0.815,
+    0.863,
+    0.899,
+    0.926,
+    0.945,
+    0.96,
+    0.97,
+    0.978,
+    0.984,
+    0.988,
+    0.991,
+    0.994,
+    0.995,
+    0.997,
+    0.997,
+    0.998,
+    0.999,
+    1
+  );
+  --contact-in-delay: calc(var(--move-delay) + var(--move-duration));
+  --contact-in-duration: 0.8s;
+
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateY(100%);
+  animation: slide-up var(--move-duration) var(--move-ease) var(--move-delay) forwards;
+}
+
+.video img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* darkens the top of the video so the header stays readable */
+.video::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 40%), transparent);
+  pointer-events: none;
+}
+
+/*
+  The logo and links carry var(--gutter) of padding, so their click areas
+  reach the edges of the screen. Their boxes sit at 0 instead of at
+  var(--gutter), so everything still looks the same distance from the edges.
+*/
+.logo {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  line-height: 0;
+  opacity: 0;
+  animation:
+    fade-in var(--logo-in-duration) ease var(--logo-in-delay) forwards,
+    logo-to-top var(--move-duration) var(--move-ease) var(--move-delay) forwards;
+}
+
+.logo a {
+  display: block;
+  padding: var(--gutter);
+}
+
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.contact {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  /* same height as the small logo plus its padding, so the links line up
+     with its middle */
+  height: calc(var(--logo-small) * var(--logo-ratio) + 2 * var(--gutter));
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  animation: fade-in var(--contact-in-duration) ease var(--contact-in-delay) forwards;
+}
+
+.contact a {
+  display: block;
+  padding: var(--gutter);
+}
+
+.tagline {
+  position: absolute;
+  z-index: 1;
+  /* fills the space between the top of the viewport and the top of the
+     full-width logo, and centers the text in it */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--gutter) + (100cqi - 2 * var(--gutter)) * var(--logo-ratio));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--gutter);
+  text-align: center;
+  opacity: 0;
+  animation:
+    fade-in var(--tagline-in-duration) ease var(--tagline-in-delay) forwards,
+    fade-out var(--tagline-out-duration) ease var(--tagline-out-delay) forwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes logo-to-top {
+  to {
+    width: calc(var(--logo-small) + 2 * var(--gutter));
+    bottom: calc(100% - 2 * var(--gutter) - var(--logo-small) * var(--logo-ratio));
+  }
+}
+
+@keyframes slide-up {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Skip straight to the end state for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .video,
+  .logo,
+  .tagline,
+  .contact {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+}
