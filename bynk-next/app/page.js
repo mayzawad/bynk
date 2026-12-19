@@ -3,7 +3,8 @@ import BackgroundVideo from '@/components/BackgroundVideo'
 import Logo from '@/components/Logo'
 import styles from './page.module.css'
 
-const PLAYBACK_ID = 'piRg01hklp01iMhlXCVEUKVgjpvyuvDAN00hIGWA01p9gSo'
+const PLAYBACK_ID = 'QLhNqmLXGh4rA6YS64Ewrogdi24IRlSYItICM4irBWg'
+const MOBILE_PLAYBACK_ID = '96VxBvcMlLnfWe6tIWRgxbZT7kyaI34eQ8TztElqJ3Q'
 const TAGLINE = 'Building the Next Generation of Brands.'
 // TODO: replace with the real contact details
 const EMAIL = 'info@bynkmedia.com'
@@ -12,7 +13,11 @@ const INSTAGRAM = 'bynkmedia'
 export default function Home() {
   return (
     <main className={styles.hero}>
-      <BackgroundVideo className={styles.video} playbackId={PLAYBACK_ID} />
+      <BackgroundVideo
+        className={styles.video}
+        playbackId={PLAYBACK_ID}
+        mobilePlaybackId={MOBILE_PLAYBACK_ID}
+      />
 
       <p className={`${styles.tagline} h5`}>{TAGLINE}</p>
 

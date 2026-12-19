@@ -69,6 +69,10 @@
   animation: slide-up var(--move-duration) var(--move-ease) var(--move-delay) forwards;
 }
 
+.video picture {
+  display: contents;
+}
+
 .video img {
   display: block;
   width: 100%;
